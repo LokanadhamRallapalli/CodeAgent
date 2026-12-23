@@ -9,7 +9,8 @@ It can:
 - generate Kafka Avro schemas from classes and check that versions stay compatible
 - create .NET 10 microservices with an API, Kafka, Avro, tests and Docker files
 
-You approve file changes and commands. See the [user guide](extension/README.md) for setup, safety notes and details.
+You approve file changes and commands. Read the [user guide](docs/user-guide.md) to install it, do your first run and use it safely.
+The [extension reference](extension/README.md) has the technical details.
 
 ## Folders
 
@@ -18,6 +19,7 @@ You approve file changes and commands. See the [user guide](extension/README.md)
 | `agent` | The C# agent, and the microservice templates |
 | `agent-tests` | Tests for the agent |
 | `extension` | The VS Code extension |
+| `docs` | The user guide |
 | `samples/OrderService` | A microservice created by the agent |
 
 ## Build and install
