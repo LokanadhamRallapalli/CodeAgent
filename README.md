@@ -33,3 +33,7 @@ Then in VS Code, open **Extensions**, choose **… > Install from VSIX**, and pi
 
 Early version. It has been tested with scripted Claude replies, a stand-in for the VS Code API, and a simulated Kafka broker and Schema Registry.
 It has not yet been tested with the live Claude API, inside VS Code, or with a real Kafka cluster.
+
+## License
+
+[MIT](LICENSE). The packaged extension also includes the .NET Compiler Platform (Roslyn), under its own [MIT license](extension/agent/THIRD-PARTY-NOTICES.txt).

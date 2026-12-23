@@ -5,7 +5,7 @@
   "version": "0.4.0",
   "publisher": "rallapalli-local",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": { "vscode": "^1.90.0" },
   "categories": ["AI", "Programming Languages", "Testing"],
   "extensionKind": ["workspace"],
@@ -39,5 +39,5 @@
       }
     }
   },
-  "scripts": { "build": "node build.js", "package": "node build.js && npx --yes @vscode/vsce package --allow-missing-repository --skip-license", "test": "node --test test/*.test.js" }
+  "scripts": { "build": "node build.js", "package": "node build.js && npx --yes @vscode/vsce package --allow-missing-repository", "test": "node --test test/*.test.js" }
 }
