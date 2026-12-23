@@ -1,0 +1,27 @@
+@host = http://localhost:5080
+
+### Create
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "Id": "6f1b1d0a-3c52-4d0b-9f0e-2a7c5d8e1b34",
+  "Customer": "Sample",
+  "Total": 0.01,
+  "Status": "Unknown",
+  "PlacedAt": "2026-01-15T10:30:00Z",
+  "Lines": [
+    {
+      "Sku": "Sample",
+      "Quantity": 1,
+      "Price": 1.5
+    }
+  ],
+  "Note": "Sample"
+}
+
+### List
+GET {{host}}/orders
+
+### Health
+GET {{host}}/health/ready

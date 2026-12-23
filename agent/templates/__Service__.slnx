@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/__Service__/__Service__.csproj" />
+  <Project Path="tests/__Service__.Tests/__Service__.Tests.csproj" />
+</Solution>

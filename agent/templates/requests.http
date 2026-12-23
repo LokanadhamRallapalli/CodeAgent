@@ -1,0 +1,13 @@
+@host = http://localhost:5080
+
+### Create
+POST {{host}}/__route__
+Content-Type: application/json
+
+__sample__
+
+### List
+GET {{host}}/__route__
+
+### Health
+GET {{host}}/health/ready

@@ -1,0 +1,98 @@
+{
+  "type": "record",
+  "name": "Order",
+  "namespace": "Shop.Events",
+  "doc": "An order placed by a customer.",
+  "fields": [
+    {
+      "name": "Id",
+      "type": {
+        "type": "string",
+        "logicalType": "uuid"
+      }
+    },
+    {
+      "name": "Customer",
+      "type": "string",
+      "doc": "Who the order is for."
+    },
+    {
+      "name": "Total",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 18,
+        "scale": 2
+      }
+    },
+    {
+      "name": "Status",
+      "type": {
+        "type": "enum",
+        "name": "OrderStatus",
+        "namespace": "Shop.Events",
+        "symbols": [
+          "Unknown",
+          "New",
+          "Paid",
+          "Shipped"
+        ],
+        "default": "Unknown"
+      },
+      "default": "New"
+    },
+    {
+      "name": "PlacedAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      }
+    },
+    {
+      "name": "Lines",
+      "type": [
+        {
+          "type": "array",
+          "items": {
+            "type": "record",
+            "name": "OrderLine",
+            "namespace": "Shop.Events",
+            "fields": [
+              {
+                "name": "Sku",
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "default": null
+              },
+              {
+                "name": "Quantity",
+                "type": "int"
+              },
+              {
+                "name": "Price",
+                "type": {
+                  "type": "bytes",
+                  "logicalType": "decimal",
+                  "precision": 18,
+                  "scale": 2
+                }
+              }
+            ]
+          }
+        },
+        "null"
+      ],
+      "default": []
+    },
+    {
+      "name": "Note",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null
+    }
+  ]
+}

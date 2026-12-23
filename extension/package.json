@@ -1,0 +1,43 @@
+{
+  "name": "use-case-coder",
+  "displayName": "Use Case Coder",
+  "description": "A coding agent that turns business use cases into specs, code, BDD tests, reviews, Kafka Avro schemas and microservices.",
+  "version": "0.4.0",
+  "publisher": "rallapalli-local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["AI", "Programming Languages", "Testing"],
+  "extensionKind": ["workspace"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "The agent edits files and runs commands, so the folder must be trusted." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": { "activitybar": [{ "id": "useCaseCoder", "title": "Use Case Coder", "icon": "media/icon.svg" }] },
+    "views": { "useCaseCoder": [{ "type": "webview", "id": "useCaseCoder.panel", "name": "Use Case Coder" }] },
+    "commands": [
+      { "command": "useCaseCoder.setKey", "title": "Set API Key", "category": "Use Case Coder" },
+      { "command": "useCaseCoder.clearKey", "title": "Remove API Key", "category": "Use Case Coder" },
+      { "command": "useCaseCoder.avroSchema", "title": "Generate Kafka Avro Schema", "category": "Use Case Coder" },
+      { "command": "useCaseCoder.useSelection", "title": "Use Selection as Use Case", "category": "Use Case Coder" }
+    ],
+    "menus": {
+      "explorer/context": [{ "command": "useCaseCoder.avroSchema", "when": "resourceExtname =~ /^\\.(cs|java|kt|ts|py)$/i", "group": "z_commands" }],
+      "editor/context": [{ "command": "useCaseCoder.avroSchema", "when": "resourceExtname =~ /^\\.(cs|java|kt|ts|py)$/i", "group": "z_commands" }, { "command": "useCaseCoder.useSelection", "when": "editorHasSelection", "group": "z_commands" }]
+    },
+    "configuration": {
+      "title": "Use Case Coder",
+      "properties": {
+        "useCaseCoder.model": { "type": "string", "default": "claude-opus-5-6", "scope": "machine", "description": "Claude model ID. For lower cost, try claude-sonnet-5-6." },
+        "useCaseCoder.apiBaseUrl": { "type": "string", "default": "https://api.anthropic.com", "scope": "machine", "description": "API address. Your API key is sent here, so change it only for a gateway you trust." },
+        "useCaseCoder.dotnetPath": { "type": "string", "default": "dotnet", "scope": "machine", "description": "Path to the dotnet command (.NET 10 or later)." },
+        "useCaseCoder.maxTurns": { "type": "integer", "default": 80, "minimum": 5, "maximum": 300, "scope": "machine", "description": "Most model calls allowed in each step. This limits cost." },
+        "useCaseCoder.commandTimeoutSeconds": { "type": "integer", "default": 300, "minimum": 10, "maximum": 3600, "scope": "machine", "description": "Stop a command after this many seconds." }
+      }
+    }
+  },
+  "scripts": { "build": "node build.js", "package": "node build.js && npx --yes @vscode/vsce package --allow-missing-repository --skip-license", "test": "node --test test/*.test.js" }
+}

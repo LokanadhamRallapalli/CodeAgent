@@ -1,0 +1,10 @@
+bin/
+obj/
+node_modules/
+.vs/
+*.user
+*.vsix
+.env
+# Copied here by extension/build.js
+extension/agent/*.dll
+extension/agent/*.json
